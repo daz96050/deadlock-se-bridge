@@ -93,18 +93,12 @@ function update_loaders ()
 end
 
 function on_init ()
-	global.named_collision_masks = global.named_collision_masks or {} 
-	global.named_collision_masks.space_collision_layer = data.raw["collision-layer"]["space_tile"]
-	
 	if settings.startup["dl-se-loader-update"].value == "on-init" then
 		update_loaders ()
 	end
 end
 
 function on_configuration_changed ()
-	global.named_collision_masks = global.named_collision_masks or {} 
-	global.named_collision_masks.space_collision_layer = data.raw["collision-layer"]["space_tile"]
-
 	if settings.startup["dl-se-loader-update"].value == "on-configuration-changed" then
 		update_loaders ()
 	end
