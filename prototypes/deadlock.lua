@@ -156,7 +156,6 @@ if deadlock_stacking then
 			if layer.filename and string.find(layer.filename, "base", 1, true) then
 			--	log("found correct layer")
 				layer.tint            = colors.deep_space_bright
-				layer.hr_version.tint = colors.deep_space_bright
 			end
 		end
 	--	log(serpent.block(layers))
@@ -175,7 +174,6 @@ if deadlock_stacking then
 				if layer.filename and string.find(layer.filename, "base", 1, true) then
 	--				log("found correct layer")
 					layer.tint            = colors.deep_space_bright
-					layer.hr_version.tint = colors.deep_space_bright
 				end
 			end
 	--		log(serpent.block(layers))
@@ -221,11 +219,9 @@ if deadlock_stacking then
 					if layer.filename and string.find(layer.filename, "base", 1, true) then
 			--			log("found correct layer")
 						layer.tint            = colors.deep_space_bright
-						layer.hr_version.tint = colors.deep_space_bright
 			--[[	elseif layer.filename and string.find(layer.filename, "mask", 1, true) then
 						log("found correct layer")
-						layer.tint            = color[2]
-						layer.hr_version.tint = color[2] ]]
+						layer.tint            = color[2] ]]
 					end
 				end
 		--		log(serpent.block(layers))
