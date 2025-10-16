@@ -1,0 +1,11 @@
+{
+  "item": [
+    ["deadlock-machine-packer-item-space", "deadlock-crating-machine-space"]
+  ],
+  "recipe": [
+    ["deadlock-machine-packer-recipe-space", "deadlock-crating-machine-space"]
+  ],
+  "entity": [
+    ["deadlock-machine-packer-entity-space", "deadlock-crating-machine-space"]
+  ]
+}
