@@ -1,6 +1,5 @@
 local type 								= "loader-1x1"
 local name 								= "se-space-transport-belt-loader"
-local collision_mask_util = require("__space-exploration__/collision-mask-util-extended/control/collision-mask-util-control")
 
 function is_space (zone)
 	return zone.type == "orbit" or 
@@ -95,7 +94,7 @@ end
 
 function on_init ()
 	global.named_collision_masks = global.named_collision_masks or {} 
-	global.named_collision_masks.space_collision_layer = collision_mask_util.get_named_collision_mask("space-tile")
+	global.named_collision_masks.space_collision_layer = data.raw["collision-layer"]["space_tile"]
 	
 	if settings.startup["dl-se-loader-update"].value == "on-init" then
 		update_loaders ()
@@ -104,7 +103,7 @@ end
 
 function on_configuration_changed ()
 	global.named_collision_masks = global.named_collision_masks or {} 
-	global.named_collision_masks.space_collision_layer = collision_mask_util.get_named_collision_mask("space-tile")
+	global.named_collision_masks.space_collision_layer = data.raw["collision-layer"]["space_tile"]
 
 	if settings.startup["dl-se-loader-update"].value == "on-configuration-changed" then
 		update_loaders ()
