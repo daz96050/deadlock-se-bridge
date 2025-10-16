@@ -83,10 +83,10 @@ local Tech={
 
 local function make_unit (list)
 	local ingredients = {
-		{"automation-science-pack", 1}, 
-		{"logistic-science-pack"  , 1}, 
-		{"chemical-science-pack"  , 1}, 
-		{short.space		      , 1}
+		{ name = "automation-science-pack", amount = 1, type = "item" },
+		{ name = "logistic-science-pack", amount = 1, type = "item" },
+		{ name = "chemical-science-pack", amount = 1, type = "item" },
+		{ name = short.space, amount = 1, type = "item" }
 	}
 	if list then
 		for _, pack in pairs (list) do

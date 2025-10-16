@@ -1,6 +1,5 @@
 local data_util = require("__space-exploration__/data_util")
-local colors    = require("prototypes/colors") 
-local dot 		= "__core__/graphics/train-stop-in-map-view.png"
+local colors    = require("prototypes/colors")
 
 local function backpairs (inp)
 
@@ -97,15 +96,15 @@ if deadlock_stacking then
 		technology          = data_util.mod_prefix.."space-belt",
 		order               = "e-f",
 		loader_ingredients  = {
-			{"steel-plate"                               , 6},
-			{data_util.mod_prefix.."space-transport-belt", 6},
+			{name = "steel-plate"                               , amount = 6, type = "item"},
+			{name = data_util.mod_prefix.."space-transport-belt", amount = 6, type = "item"},
 			{name = "lubricant", type = "fluid", amount = 30}
 		},
 		loader_category     = "crafting-with-fluid",
 		beltbox_ingredients = {
-			{"steel-plate"                               , 6},
-			{data_util.mod_prefix.."space-transport-belt", 6},
-			{"advanced-circuit"                          , 6},
+			{name = "steel-plate"                               , amount = 6, type = "item"},
+			{name = data_util.mod_prefix.."space-transport-belt", amount = 6, type = "item"},
+			{name = "advanced-circuit"                          , amount = 6, type = "item"},
 			{name = "lubricant", type = "fluid", amount = 30}
 		},
 		beltbox_category   = "crafting-with-fluid",
@@ -124,25 +123,25 @@ if deadlock_stacking then
 		order              = "e-g",
 		loader             = data_util.mod_prefix.."deep-space-transport-belt-loader-black",
 		loader_ingredients = {
-			{data_util.mod_prefix.."naquium-plate"                    , 15},
-			{data_util.mod_prefix.."space-transport-belt-loader"      , 1},
-			{data_util.mod_prefix.."deep-space-transport-belt-black"  , 4},
-			{data_util.mod_prefix.."superconductive-cable"            , 1},
-			{data_util.mod_prefix.."aeroframe-scaffold"               , 5},
-			{data_util.mod_prefix.."heavy-composite"                  , 4},
-			{name = "lubricant"       , type = "fluid"      , amount = 60}
+			{ name = data_util.mod_prefix .. "naquium-plate", amount = 15, type = "item" },
+			{ name = data_util.mod_prefix .. "space-transport-belt-loader", amount = 1, type = "item" },
+			{ name = data_util.mod_prefix .. "deep-space-transport-belt-black", amount = 4, type = "item" },
+			{ name = data_util.mod_prefix .. "superconductive-cable", amount = 1, type = "item" },
+			{ name = data_util.mod_prefix .. "aeroframe-scaffold", amount = 5, type = "item" },
+			{ name = data_util.mod_prefix .. "heavy-composite", amount = 4, type = "item" },
+			{ name = "lubricant", type = "fluid", amount = 60 }
 		},
 		loader_category     = "space-manufacturing",
 		beltbox             = data_util.mod_prefix.."deep-space-transport-belt-beltbox",
 		beltbox_ingredients = {
-			{data_util.mod_prefix.."naquium-plate"                   , 15},
-			{data_util.mod_prefix.."space-transport-belt-beltbox"    , 1},
-			{data_util.mod_prefix.."deep-space-transport-belt-black" , 2},
-			{data_util.mod_prefix.."superconductive-cable"           , 2},
-			{data_util.mod_prefix.."heavy-assembly"                  , 1},
-			{data_util.mod_prefix.."holmium-solenoid"                , 1},
-			{data_util.mod_prefix.."quantum-processor"               , 1},
-			{data_util.mod_prefix.."naquium-cube"					 , 1},
+			{name = data_util.mod_prefix.."naquium-plate"                   , amount = 15, type = "item"},
+			{name = data_util.mod_prefix.."space-transport-belt-beltbox"    , amount = 1, type = "item"},
+			{name = data_util.mod_prefix.."deep-space-transport-belt-black" , amount = 2, type = "item"},
+			{name = data_util.mod_prefix.."superconductive-cable"           , amount = 2, type = "item"},
+			{name = data_util.mod_prefix.."heavy-assembly"                  , amount = 1, type = "item"},
+			{name = data_util.mod_prefix.."holmium-solenoid"                , amount = 1, type = "item"},
+			{name = data_util.mod_prefix.."quantum-processor"               , amount = 1, type = "item"},
+			{name = data_util.mod_prefix.."naquium-cube"					 , amount = 1, type = "item"},
 			{name = "lubricant"       , type = "fluid"     , amount = 60}
 		},
 		beltbox_category    = "space-manufacturing",
@@ -203,8 +202,8 @@ if deadlock_stacking then
 				loader             = data_util.mod_prefix.."deep-space-transport-belt-loader-"..color[1],
 				order              = "e-g",
 				loader_ingredients = {
-					{data_util.mod_prefix.."deep-space-transport-belt-loader-black", 1},
-					{"small-lamp"                                                  , 1}
+					{name = data_util.mod_prefix.."deep-space-transport-belt-loader-black", amount = 1, type = "item"},
+					{name = "small-lamp"                                                  , amount = 1, type = "item"}
 				}
 			})
 			local proto_name									= data_util.mod_prefix.."deep-space-transport-belt-loader-"..color[1]
