@@ -150,14 +150,14 @@ if deadlock_stacking then
 
 	PROTOTYP ( "recipe", data_util.mod_prefix .. "deep-space-transport-belt-beltbox" ).energy_required      = 100
 	if data.raw.furnace[data_util.mod_prefix.."deep-space-transport-belt-beltbox"] then
-		local target = data.raw.furnace[data_util.mod_prefix.."deep-space-transport-belt-beltbox"].animation.layers
-	--	log("testing beltbox coloring")
-		for _, layer in pairs (target) do
-			if layer.filename and string.find(layer.filename, "base", 1, true) then
-			--	log("found correct layer")
-				layer.tint            = colors.deep_space_bright
-			end
-		end
+	--	local target = data.raw.furnace[data_util.mod_prefix.."deep-space-transport-belt-beltbox"].animation.layers
+	----	log("testing beltbox coloring")
+	--	for _, layer in pairs (target) do
+	--		if layer.filename and string.find(layer.filename, "base", 1, true) then
+	--		--	log("found correct layer")
+	--			layer.tint            = colors.deep_space_bright
+	--		end
+	--	end
 	--	log(serpent.block(layers))
 		ITEM(data_util.mod_prefix.."deep-space-transport-belt-beltbox").icons[1].tint = colors.deep_space_bright
 		data.raw.furnace[data_util.mod_prefix.."deep-space-transport-belt-beltbox"].icons[1].tint = colors.deep_space_bright
