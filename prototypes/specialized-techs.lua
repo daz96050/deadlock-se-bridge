@@ -70,23 +70,22 @@ local function make_pre (name, discipline, extra)
 	return list
 end
 ]]
-local Tech={
---   		name									stacking prereq																														boxing prereq																												packs												beaker for icon
-	{ name = "space"     , stacking_prereqs = { short.space							, "deadlock-stacking-2" }	, boxing_prereqs = { short.space							, "deadlock-crating-2" } 																								},
-	{ name = "astronomic", stacking_prereqs = { "deadlock-stacking-space", short.astro.."1" 			}	, bocing_prereqs = { "deadlock-crating-space"	, short.astro.."1"	 	}	, packs = {short.astro.."1"} , icon = "blue" 		},
-	{ name = "biological", stacking_prereqs = { "deadlock-stacking-space", short.bio.."1" 				}	, bocing_prereqs = { "deadlock-crating-space"	, short.bio.."1"		 	}	, packs = {short.bio.."1"}   , icon = "green" 	},
-	{ name = "energy"    , stacking_prereqs = { "deadlock-stacking-space", short.ener.."1" 			} , bocing_prereqs = { "deadlock-crating-space"	, short.ener.."1" 		}	, packs = {short.ener.."1"}  , icon = "magenta" },
-	{ name = "material"  , stacking_prereqs = { "deadlock-stacking-space", short.mate.."1" 			} , bocing_prereqs = { "deadlock-crating-space"	, short.mate.."1" 		}	, packs = {short.mate.."1"}  , icon = "orange" 	},
-	{ name = "deep"      , stacking_prereqs = deep_pre.tech[1]                             				, bocing_prereqs = deep_pre.tech[2]                            				, packs = deep_pre.pack      , icon = cond_06 ( "cosmic", "space" ) }
+local Tech = {
+	{ name = "space", stacking_prereqs = { short.space, "deadlock-stacking-2" }, boxing_prereqs = { short.space, "deadlock-crating-2" } },
+	{ name = "astronomic", stacking_prereqs = { "deadlock-stacking-space", short.astro .. "1" }, boxing_prereqs = { "deadlock-crating-space", short.astro .. "1" }, packs = { short.astro .. "1" }, icon = "blue" },
+	{ name = "biological", stacking_prereqs = { "deadlock-stacking-space", short.bio .. "1" }, boxing_prereqs = { "deadlock-crating-space", short.bio .. "1" }, packs = { short.bio .. "1" }, icon = "green" },
+	{ name = "energy", stacking_prereqs = { "deadlock-stacking-space", short.ener .. "1" }, boxing_prereqs = { "deadlock-crating-space", short.ener .. "1" }, packs = { short.ener .. "1" }, icon = "magenta" },
+	{ name = "material", stacking_prereqs = { "deadlock-stacking-space", short.mate .. "1" }, boxing_prereqs = { "deadlock-crating-space", short.mate .. "1" }, packs = { short.mate .. "1" }, icon = "orange" },
+	{ name = "deep", stacking_prereqs = deep_pre.tech[1], bocing_prereqs = deep_pre.tech[2], packs = deep_pre.pack, icon = cond_06("cosmic", "space") }
 }
 --	{"", data_util.mod_prefix.." -science-pack", ""}
 
 local function make_unit (list)
 	local ingredients = {
-		{ name = "automation-science-pack", amount = 1, type = "item" },
-		{ name = "logistic-science-pack", amount = 1, type = "item" },
-		{ name = "chemical-science-pack", amount = 1, type = "item" },
-		{ name = short.space, amount = 1, type = "item" }
+		{ "automation-science-pack", 1 },
+		{ "logistic-science-pack", 1 },
+		{ "chemical-science-pack", 1 },
+		{ short.space, 1 }
 	}
 	if list then
 		for _, pack in pairs (list) do
@@ -118,7 +117,6 @@ if deadlock_stacking then
 			if item.icon then
 				table.insert(  icon,{ icon = "__space-exploration-graphics__/graphics/technology/beaker/" .. item.icon .. ".png", icon_size = cond_06 ( 256, 128 ), scale = cond_06 ( 0.25, 0.5 ), shift = {40,40}, icon_mipmaps = 4 } )
 			end
-
 			data:extend { {
 				type 					= "technology",
 				name 					= name,
