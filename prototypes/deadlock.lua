@@ -22,24 +22,16 @@ local function backpairs (inp)
 end
 
 local function remove_tech_pack (tech, packs)
-
-	if not ( tech and tech.name ) then return end
-
-	packs = packs and ( type (packs) == "table" and packs or { packs } )
-	for ind, diff in pairs ( { tech, tech.normal, tech.expensive } ) do
-
-		for _, name in pairs ( packs ) do
-
-			for i, pack in backpairs ( diff.unit.ingredients ) do
-
+	if not (tech and tech.name) then return end
+	packs = packs and (type(packs) == "table" and packs or { packs })
+	for ind, diff in pairs({ tech, tech.normal, tech.expensive }) do
+		for _, name in pairs(packs) do
+			for i, pack in backpairs(diff.unit.ingredients) do
 				if pack == name then
-					table.remove ( diff.unit.ingredients, i )
+					table.remove(diff.unit.ingredients, i)
 				end
-
 			end
-
 		end
-
 	end
 end
 
@@ -86,7 +78,7 @@ if deadlock_stacking then
 	local DBL = require("__deadlock-beltboxes-loaders__/prototypes/shared")
 	require("__deadlock-beltboxes-loaders__/prototypes/create_loader")
 
-	remove_tech_pack ( data.raw.technology["deadlock-stacking-3"], { "production-science-pack" } )
+	remove_tech_pack ( data.raw.technology["deadlock-stacking-3"], { { "production-science-pack" } } )
 
 	deadlock.add_tier({
 		transport_belt      = data_util.mod_prefix.."space-transport-belt",
