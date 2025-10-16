@@ -120,7 +120,7 @@ if deadlock_stacking then
 			data:extend { {
 				type 					= "technology",
 				name 					= name,
-				effects 			= {},
+				effects 			= {{type = "nothing"}},
 				icons 				= icon,
 				icon_size			= 128,
 				order 				= "e-stacking-"..item.name,
